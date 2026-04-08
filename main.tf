@@ -35,3 +35,9 @@ module "computer_packages" {
 
   packages = local.computer_packages
 }
+
+module "computer_policies" {
+  source = "./modules/computer-policies"
+
+  policies = local.computer_policies
+}

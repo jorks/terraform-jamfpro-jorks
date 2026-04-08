@@ -37,3 +37,8 @@ output "computer_package_ids_by_key" {
   description = "Jamf Pro package IDs keyed by stable internal key."
   value       = module.computer_packages.ids_by_key
 }
+
+output "computer_policy_ids_by_key" {
+  description = "Jamf Pro policy IDs keyed by stable internal key."
+  value       = module.computer_policies.ids_by_key
+}

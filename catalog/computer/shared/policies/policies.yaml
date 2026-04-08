@@ -1,0 +1,12 @@
+policies:
+  example_shared_policy:
+    managed: false
+    name: Example Shared Policy
+    enabled: false
+    category_key: applications
+    trigger_checkin: true
+    frequency: Once per computer
+    scope:
+      all_computers: true
+    script_keys:
+      - example_shared_script

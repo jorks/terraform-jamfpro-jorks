@@ -2,6 +2,26 @@
 
 This repository follows a deliberate, review-first workflow.
 
+## Repository Structure
+
+This repository is organized around four layers:
+
+- `catalog/` for desired-state definitions using stable keys
+- `assets/` for file content uploaded into Jamf
+- `modules/` for Terraform implementation by domain
+- `tenants/` for tenant-specific values only
+
+Current live Terraform scope is intentionally narrow:
+
+- categories are live and loaded from `catalog/global/categories.yaml`
+- workflow catalogs are currently illustrative scaffolding until their matching modules are implemented
+
+When adding new Jamf content:
+
+- keep shared definitions out of tenant files
+- keep cross-references keyed by stable internal keys
+- promote workflow-local objects into `shared/` when reused
+
 ## Workflow
 
 1. Plan the change before implementing it.
@@ -90,3 +110,9 @@ A good pull request should:
 ## Review Reminder
 
 If a logical change is complete and review has happened, pause before moving on and consider committing it before starting the next unrelated task.
+
+## Asset Safety
+
+- Scripts and configuration profiles may be committed when they are not sensitive.
+- Private keys, certificate bundles, CSRs, and PEM files are treated as sensitive by default in this repository.
+- Prefer repository-root-relative asset paths in catalog files.

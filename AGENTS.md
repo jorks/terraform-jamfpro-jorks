@@ -2,6 +2,27 @@
 
 This repository uses a review-first workflow.
 
+## Repository Shape
+
+This repository currently uses a catalog-driven Jamf structure:
+
+- `catalog/` holds desired-state definitions using stable keys
+- `assets/` holds uploaded file content such as scripts and profiles
+- `modules/` holds Terraform implementation by Jamf domain
+- `tenants/` holds tenant-only values
+
+Current live Terraform scope:
+
+- categories are the first live catalog-backed domain
+- workflow catalogs and most other directories are scaffolded for future use
+
+When working in this repo:
+
+- prefer stable internal keys over Jamf display names
+- keep shared baseline definitions out of tenant files
+- keep reusable items in `shared/` or `global/`
+- keep one-workflow-only items inside workflow-local folders until they are reused
+
 ## Core Rules
 
 1. Plan first.
@@ -92,3 +113,9 @@ The expected pause points are:
 The user should have a chance to review files and request edits at each of those points.
 
 If a completed change is sitting uncommitted and the work is about to move on, explicitly ask whether the user wants it staged and committed before starting the next task.
+
+## Asset Safety
+
+- Scripts and configuration profiles may be committed when they are not sensitive.
+- Private keys, certificate bundles, and PEM files are treated as sensitive by default in this repo.
+- Catalog files should reference asset paths relative to the repository root.

@@ -1,0 +1,8 @@
+scripts:
+  example_shared_script:
+    managed: false
+    name: Example Shared Script
+    category_key: applications
+    file: assets/computer/shared/scripts/example-shared-script.sh
+    priority: AFTER
+    notes: Example disabled script showing the catalog shape for asset-backed scripts.

@@ -27,3 +27,13 @@ output "user_group_ids_by_key" {
   description = "Jamf Pro user group IDs keyed by stable internal key."
   value       = module.user_groups.ids_by_key
 }
+
+output "computer_script_ids_by_key" {
+  description = "Jamf Pro script IDs keyed by stable internal key."
+  value       = module.computer_scripts.ids_by_key
+}
+
+output "computer_package_ids_by_key" {
+  description = "Jamf Pro package IDs keyed by stable internal key."
+  value       = module.computer_packages.ids_by_key
+}

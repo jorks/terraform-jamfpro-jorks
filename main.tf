@@ -23,3 +23,15 @@ module "user_groups" {
 
   groups = local.user_groups
 }
+
+module "computer_scripts" {
+  source = "./modules/computer-scripts"
+
+  scripts = local.computer_scripts
+}
+
+module "computer_packages" {
+  source = "./modules/computer-packages"
+
+  packages = local.computer_packages
+}

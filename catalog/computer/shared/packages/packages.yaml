@@ -1,0 +1,16 @@
+packages:
+  example_browser_pkg:
+    managed: false
+    package_name: Example Browser
+    category_key: applications
+    source: https://example.invalid/example-browser.pkg
+    notes: Example disabled package showing the catalog shape for URL-backed packages.
+    priority: 10
+    reboot_required: false
+    fill_user_template: false
+    fill_existing_users: false
+    os_install: false
+    suppress_updates: false
+    suppress_from_dock: false
+    suppress_eula: false
+    suppress_registration: false

@@ -1,0 +1,93 @@
+name: Terraform
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  TF_IN_AUTOMATION: "true"
+
+jobs:
+  validate:
+    name: Validate
+    runs-on: ubuntu-latest
+    env:
+      TF_CLOUD_ORGANIZATION: placeholder
+      TF_WORKSPACE: placeholder
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Check formatting
+        run: terraform fmt -check -recursive
+
+      - name: Initialize without backend
+        run: terraform init -backend=false -input=false
+
+      - name: Validate configuration
+        run: terraform validate -no-color
+
+  plan:
+    name: Trusted plan (${{ matrix.tenant }})
+    needs: validate
+    runs-on: ubuntu-latest
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.fork == false
+    strategy:
+      fail-fast: false
+      matrix:
+        tenant:
+          - beta
+          - jorks
+    environment: ${{ matrix.tenant }}
+    env:
+      TF_CLOUD_ORGANIZATION: ${{ vars.TF_CLOUD_ORGANIZATION }}
+      TF_TOKEN_app_terraform_io: ${{ secrets.TF_API_TOKEN }}
+      TF_VAR_jamfpro_client_id: ${{ secrets.TF_VAR_jamfpro_client_id }}
+      TF_VAR_jamfpro_client_secret: ${{ secrets.TF_VAR_jamfpro_client_secret }}
+      TF_WORKSPACE: jamfpro-${{ matrix.tenant }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Check plan prerequisites
+        id: prereqs
+        shell: bash
+        run: |
+          missing=0
+
+          for name in TF_CLOUD_ORGANIZATION TF_TOKEN_app_terraform_io TF_VAR_jamfpro_client_id TF_VAR_jamfpro_client_secret; do
+            if [ -z "${!name}" ]; then
+              echo "Missing required secret or variable: $name"
+              missing=1
+            fi
+          done
+
+          if [ "$missing" -eq 0 ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Initialize Terraform
+        if: steps.prereqs.outputs.ready == 'true'
+        run: terraform init -input=false
+
+      - name: Plan Terraform changes
+        if: steps.prereqs.outputs.ready == 'true'
+        run: terraform plan -input=false -no-color -parallelism=1 -var-file="tenants/${{ matrix.tenant }}/tenant.auto.tfvars.json"
+
+      - name: Skip trusted plan
+        if: steps.prereqs.outputs.ready != 'true'
+        run: echo "Skipping trusted plan because required secrets or variables are not configured."

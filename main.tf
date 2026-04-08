@@ -53,3 +53,15 @@ module "computer_configuration_profiles" {
 
   configuration_profiles = local.computer_configuration_profiles
 }
+
+module "mobile_device_applications" {
+  source = "./modules/mobile-device-applications"
+
+  applications = local.mobile_device_applications
+}
+
+module "mobile_device_configuration_profiles" {
+  source = "./modules/mobile-device-configuration-profiles"
+
+  configuration_profiles = local.mobile_device_configuration_profiles
+}

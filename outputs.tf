@@ -52,3 +52,13 @@ output "computer_configuration_profile_ids_by_key" {
   description = "Jamf Pro macOS configuration profile IDs keyed by stable internal key."
   value       = module.computer_configuration_profiles.ids_by_key
 }
+
+output "mobile_device_application_ids_by_key" {
+  description = "Jamf Pro mobile device application IDs keyed by stable internal key."
+  value       = module.mobile_device_applications.ids_by_key
+}
+
+output "mobile_device_configuration_profile_ids_by_key" {
+  description = "Jamf Pro mobile device configuration profile IDs keyed by stable internal key."
+  value       = module.mobile_device_configuration_profiles.ids_by_key
+}

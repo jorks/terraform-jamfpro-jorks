@@ -1,0 +1,11 @@
+configuration_profiles:
+  example_wifi_profile:
+    managed: false
+    name: Example Wi-Fi Profile
+    category_key: applications
+    file: assets/mobile-device/shared/configuration-profiles/example-wifi.mobileconfig
+    deployment_method: Install Automatically
+    level: Device Level
+    redeploy_on_update: Newly Assigned
+    scope:
+      all_mobile_devices: true

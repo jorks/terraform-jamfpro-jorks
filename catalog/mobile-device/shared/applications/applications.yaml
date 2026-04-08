@@ -1,0 +1,14 @@
+applications:
+  example_self_service_app:
+    managed: false
+    name: Jamf Self Service
+    display_name: Jamf Self Service
+    bundle_id: com.jamfsoftware.selfservice
+    version: "11.3.3"
+    category_key: applications
+    free: true
+    deploy_automatically: true
+    deploy_as_managed_app: true
+    remove_app_when_mdm_profile_is_removed: true
+    scope:
+      all_mobile_devices: true

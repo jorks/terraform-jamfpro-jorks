@@ -1,4 +1,3 @@
 # user-groups
 
-Placeholder module directory for user groups and related user-scoped objects.
-
+Catalog-driven Jamf user groups with support for static assignments and smart criteria.

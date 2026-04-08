@@ -1,4 +1,3 @@
 # computer-app-installers
 
-Placeholder module directory for Jamf App Installer resources and related shared application definitions.
-
+Catalog-driven Jamf App Installer deployments for computer app rollout definitions.

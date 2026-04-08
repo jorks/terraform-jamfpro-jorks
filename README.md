@@ -9,11 +9,12 @@ This repository is organized as enterprise configuration-as-code for Jamf Pro:
 - `modules/` implements Jamf object creation by domain
 - `tenants/` holds tenant-specific values only
 
-The current live Terraform scope is intentionally narrow:
+The current Terraform scope now covers the main catalog-backed object domains needed to start building out Jamf content:
 
 - provider: `deploymenttheory/jamfpro`
-- catalog-backed domain: categories
+- implemented domains: categories, computer groups, computer scripts, computer packages, computer policies, computer app installers, computer configuration profiles, mobile-device groups, mobile-device applications, mobile-device configuration profiles, and user groups
 - example workflow scaffold: software updates
+- default safety model: shared examples use `managed: false` and workflow examples remain gated by `workflow.status: scaffold_only` unless explicitly enabled
 - CI: validate and trusted plan only
 - apply workflows: intentionally deferred
 
@@ -120,7 +121,8 @@ The workflow does not apply. That is intentionally deferred until the plans are 
 ## Notes
 
 - `catalog/global/categories.yaml` is the source of truth for categories
-- workflow catalogs are present now as scaffolding even when Terraform does not yet manage their objects
+- shared and workflow catalogs now feed the implemented object modules through keyed locals in the root module
+- example objects are included in catalog files for reference, but most are disabled by default until you opt them in
 - module outputs define reusable module interfaces, while root outputs re-export selected values from the active stack for CLI use and future remote-state consumers
 - use `-parallelism=1` for Jamf Pro plans and applies
 - keep secrets and sensitive certificate material out of Git

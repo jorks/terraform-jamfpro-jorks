@@ -1,4 +1,3 @@
 # computer-configuration-profiles
 
-Placeholder module directory for computer configuration profiles and their backing assets.
-
+Catalog-driven macOS configuration profiles backed by repo-managed `.mobileconfig` assets or inline plist content.

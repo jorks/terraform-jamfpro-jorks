@@ -1,4 +1,3 @@
 # mobile-device-configuration-profiles
 
-Placeholder module directory for mobile-device configuration profiles and their backing assets.
-
+Catalog-driven mobile-device configuration profiles backed by repo-managed `.mobileconfig` assets or inline plist content.

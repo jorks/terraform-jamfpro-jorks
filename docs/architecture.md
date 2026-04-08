@@ -73,17 +73,17 @@ This gives the repo a clear promotion path as it grows without forcing everythin
 
 ## Terraform Scope for This Iteration
 
-Only categories are live Terraform-managed in this iteration.
+The main catalog-backed object modules are now implemented for the first delivery wave.
 
 That means:
 
-- `catalog/global/categories.yaml` is the source of truth for categories
-- categories are loaded into Terraform with `yamldecode(file(...))`
-- the categories module consumes keyed category objects
-- outputs are keyed by stable internal key
-- module outputs define internal module interfaces, and root outputs re-export selected values from the active stack
+- `catalog/global/categories.yaml` remains the source of truth for categories
+- shared and workflow catalogs now feed modules for categories, computer groups, computer scripts, computer packages, computer policies, computer app installers, computer configuration profiles, mobile-device groups, mobile-device applications, mobile-device configuration profiles, and user groups
+- stable keys are resolved to Jamf IDs at the root module boundary so cross-references stay catalog-friendly
+- module outputs stay keyed by stable internal key, and root outputs re-export selected IDs for future consumers
+- example objects are included in the catalog for each implemented domain, but most are disabled by default with `managed: false`
 
-Workflow catalogs and most placeholder directories are scaffolding only for now. They exist to establish the structure before more Jamf objects are implemented.
+Global settings remain intentionally deferred as a separate pass because they are singleton-heavy and more sensitive than the core catalog-driven domains.
 
 ## Provider and Tenant Strategy
 

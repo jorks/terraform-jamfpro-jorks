@@ -1,4 +1,3 @@
 # computer-packages
 
-Placeholder module directory for computer package metadata and package-related assets.
-
+Catalog-driven Jamf package metadata with support for local file paths and remote package sources.

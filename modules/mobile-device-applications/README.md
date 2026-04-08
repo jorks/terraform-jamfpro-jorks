@@ -1,4 +1,3 @@
 # mobile-device-applications
 
-Placeholder module directory for mobile-device application assignments and related mobile app objects.
-
+Catalog-driven mobile-device applications with keyed scope references and common app-assignment settings.

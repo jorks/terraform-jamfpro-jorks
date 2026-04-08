@@ -1,4 +1,3 @@
 # computer-groups
 
-Placeholder module directory for computer smart and static groups.
-
+Catalog-driven smart and static computer groups keyed by stable internal references.

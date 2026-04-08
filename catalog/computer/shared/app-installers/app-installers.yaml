@@ -1,0 +1,10 @@
+app_installers:
+  example_browser_installer:
+    managed: false
+    name: Example Browser Installer
+    app_title_name: Google Chrome
+    enabled: false
+    deployment_type: SELF_SERVICE
+    update_behavior: MANUAL
+    smart_group_id: "1"
+    category_key: applications

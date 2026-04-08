@@ -42,3 +42,13 @@ output "computer_policy_ids_by_key" {
   description = "Jamf Pro policy IDs keyed by stable internal key."
   value       = module.computer_policies.ids_by_key
 }
+
+output "computer_app_installer_ids_by_key" {
+  description = "Jamf Pro App Installer deployment IDs keyed by stable internal key."
+  value       = module.computer_app_installers.ids_by_key
+}
+
+output "computer_configuration_profile_ids_by_key" {
+  description = "Jamf Pro macOS configuration profile IDs keyed by stable internal key."
+  value       = module.computer_configuration_profiles.ids_by_key
+}

@@ -41,3 +41,15 @@ module "computer_policies" {
 
   policies = local.computer_policies
 }
+
+module "computer_app_installers" {
+  source = "./modules/computer-app-installers"
+
+  app_installers = local.computer_app_installers
+}
+
+module "computer_configuration_profiles" {
+  source = "./modules/computer-configuration-profiles"
+
+  configuration_profiles = local.computer_configuration_profiles
+}

@@ -1,0 +1,12 @@
+configuration_profiles:
+  example_login_window_profile:
+    managed: false
+    name: Example Login Window Profile
+    category_key: applications
+    file: assets/computer/shared/configuration-profiles/example-login-window.mobileconfig
+    level: System
+    distribution_method: Install Automatically
+    redeploy_on_update: Newly Assigned
+    user_removable: false
+    scope:
+      all_computers: true

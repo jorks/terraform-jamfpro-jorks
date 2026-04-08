@@ -1,0 +1,4 @@
+smart_groups:
+  software_update_eligible:
+    name: Software Update Eligible
+    description: Shared example smart group referenced by the software updates workflow catalog.

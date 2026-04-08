@@ -1,0 +1,27 @@
+workflow:
+  key: software_updates
+  name: Software Updates
+  platform: computer
+  status: scaffold_only
+  description: Example workflow catalog showing how grouped Jamf objects can reference shared keys and workflow-local assets.
+
+references:
+  category_keys:
+    - applications
+  smart_group_keys:
+    - software_update_eligible
+
+scripts:
+  run_software_updates:
+    name: Run Software Updates
+    file: assets/computer/workflows/software-updates/scripts/run-software-updates.sh
+
+policies:
+  run_software_updates:
+    name: Run Software Updates
+    category_key: applications
+    script_keys:
+      - run_software_updates
+    scope:
+      smart_group_keys:
+        - software_update_eligible

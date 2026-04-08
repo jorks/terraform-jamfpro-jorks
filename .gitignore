@@ -15,8 +15,16 @@ override.tf.json
 *.tfvars.json
 !*.tfvars.example
 !*.tfvars.json.example
+!tenants/*/tenant.auto.tfvars.json
 *.tfplan
 *.plan
+
+# Sensitive certificate and key material
+assets/**/certificates/**/*.key
+assets/**/certificates/**/*.pem
+assets/**/certificates/**/*.p12
+assets/**/certificates/**/*.pfx
+assets/**/certificates/**/*.csr
 
 # Local CLI config
 .terraformrc
@@ -28,4 +36,3 @@ terraform.rc
 .vscode/
 *.swp
 *.swo
-

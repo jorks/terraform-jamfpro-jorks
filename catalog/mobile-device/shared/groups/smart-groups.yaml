@@ -1,1 +1,5 @@
-smart_groups: {}
+smart_groups:
+  example_managed_ios:
+    managed: false
+    name: Example Managed iOS
+    description: Example smart mobile device group kept disabled until the catalog is ready to go live.

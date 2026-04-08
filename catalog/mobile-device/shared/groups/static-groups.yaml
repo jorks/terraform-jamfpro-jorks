@@ -1,1 +1,4 @@
-static_groups: {}
+static_groups:
+  example_mobile_devices:
+    managed: false
+    name: Example Mobile Devices

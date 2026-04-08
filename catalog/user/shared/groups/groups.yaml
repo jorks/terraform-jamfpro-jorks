@@ -1,1 +1,4 @@
-groups: {}
+groups:
+  example_user_group:
+    managed: false
+    name: Example User Group

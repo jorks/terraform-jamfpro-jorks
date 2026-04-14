@@ -45,3 +45,16 @@ variable "jamfpro_load_balancer_lock" {
   type        = bool
   default     = true
 }
+
+variable "external_device_enrollment_names_by_key" {
+  description = "Existing Jamf Pro device enrollment instances keyed by stable internal key."
+  type        = map(string)
+  default     = {}
+
+  validation {
+    condition = alltrue([
+      for name in values(var.external_device_enrollment_names_by_key) : trimspace(name) != ""
+    ])
+    error_message = "external_device_enrollment_names_by_key values must be non-empty."
+  }
+}

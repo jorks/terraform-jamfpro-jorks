@@ -62,3 +62,13 @@ output "mobile_device_configuration_profile_ids_by_key" {
   description = "Jamf Pro mobile device configuration profile IDs keyed by stable internal key."
   value       = module.mobile_device_configuration_profiles.ids_by_key
 }
+
+output "external_device_enrollment_ids_by_key" {
+  description = "Existing Jamf Pro device enrollment instance IDs keyed by stable internal key."
+  value       = local.external_device_enrollment_ids_by_key
+}
+
+output "external_device_enrollment_names_resolved_by_key" {
+  description = "Existing Jamf Pro device enrollment instance names keyed by stable internal key."
+  value       = local.external_device_enrollment_names_resolved_by_key
+}
